@@ -1,0 +1,25 @@
+clc;
+clear;
+close all;
+
+img = imread('pears.png');
+
+if size(img, 3) == 3
+    grayImg = rgb2gray(img);
+else
+    grayImg = img;
+end
+
+points = detectSURFFeatures(grayImg);
+[features, validPoints] = extractFeatures(grayImg, points);
+
+figure;
+subplot(1,2,1);
+imshow(img);
+hold on;
+plot(validPoints.selectStrongest(50));
+title('Image with Strongest Feature Points');
+hold off;
+
+disp('Information about the first detected feature point:');
+disp(validPoints(1));
